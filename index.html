@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zubair Ahmed — Research Notebook</title>
+
+  <!-- Google Fonts — warm handcrafted stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Caveat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── CURSOR ── -->
+  <div id="cursor-ring"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- ── SCROLL PROGRESS ── -->
+  <div id="progress-bar"></div>
+
+  <!-- ── THEME TOGGLE ── -->
+  <button id="theme-toggle" aria-label="Toggle theme">
+    <span class="toggle-icon" id="theme-icon">🌙</span>
+    <span id="theme-label">DARK</span>
+  </button>
+
+  <!-- ── TERMINAL BUTTON ── -->
+  <button id="terminal-btn" aria-label="Open terminal">
+    <span>&gt;_</span><span class="term-blink">█</span> TERMINAL
+  </button>
+
+  <!-- ── TERMINAL OVERLAY ── -->
+  <div id="terminal-overlay" role="dialog" aria-label="Terminal">
+    <div id="terminal-window">
+      <div class="term-bar">
+        <div class="term-dot red" id="term-close" title="Close"></div>
+        <div class="term-dot yellow"></div>
+        <div class="term-dot green"></div>
+        <div class="term-title">zubair@portfolio:~</div>
+      </div>
+      <div class="term-body" id="term-body">
+        <div class="term-line"><span class="term-out green">Welcome to Zubair Ahmed's interactive terminal.</span></div>
+        <div class="term-line"><span class="term-out dim">──────────────────────────────────────────────</span></div>
+        <div class="term-line"><span class="term-out">Type <span class="term-cmd">help</span> to see available commands.</span></div>
+        <div class="term-line">&nbsp;</div>
+      </div>
+      <div class="term-input-row">
+        <span>zubair@portfolio:~$</span>
+        <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command...">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   NOTEBOOK                                            -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="notebook-page">
+    <div class="notebook-spiral"></div>
+    <div class="notebook-content">
+      <div class="coffee-stain"></div>
+
+      <!-- ── HERO ── -->
+      <div class="hero" style="position:relative;">
+        <div class="hero-blob"></div>
+        <div class="hero-blob2"></div>
+
+        <div class="hero-left" style="position:relative; z-index:2;">
+          <div class="hero-eyebrow">~ research log // entry #001 ~</div>
+
+          <h1 class="hero-name">
+            <span class="glitch" data-text="ZUBAIR">ZUBAIR</span>
+            <span class="glitch" data-text="AHMED">AHMED</span>
+          </h1>
+
+          <div id="typewriter-text"><span class="tw-cursor">|</span></div>
+
+          <p class="hero-bio">
+            Final year at <strong>FAST NUCES</strong> — building things that actually matter.
+            From CNN forensics tools to Linux system monitors. Current obsession:
+            bridging <strong>ML with production-ready systems</strong>.
+          </p>
+
+          <div class="hand-drawn-stats reveal">
+            <div class="stat-scribble">
+              <div class="stat-number" data-target="5">0</div>
+              <div class="stat-label">projects</div>
+            </div>
+            <div class="stat-scribble">
+              <div class="stat-number">2×</div>
+              <div class="stat-label">FPSC podium</div>
+            </div>
+            <div class="stat-scribble">
+              <div class="stat-number" data-target="4">0</div>
+              <div class="stat-label">certs</div>
+            </div>
+            <div class="stat-scribble">
+              <div class="stat-number">'26</div>
+              <div class="stat-label">grad</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right col — polaroid overlaps left edge -->
+        <div class="hero-right" style="position:relative; z-index:2; padding-top:2.5rem; margin-left:-2rem;">
+          <div class="polaroid" style="transform:rotate(4deg); max-width:280px; margin-left:1.5rem;">
+            <div style="background:var(--skill-bg); height:190px; display:flex; align-items:center; justify-content:center; font-size:4rem;">
+              👨‍💻
+            </div>
+            <div class="polaroid-caption">Zubair Ahmed — coding session • 2026</div>
+          </div>
+
+          <!-- sticky overlapping the polaroid -->
+          <div class="sticky-note" style="position:absolute; bottom:10px; left:-10px; max-width:185px; z-index:20; transform:rotate(-4deg);">
+            <strong style="color:var(--accent);">✨ Currently:</strong><br>
+            • Building ML pipeline<br>
+            • Learning Kubernetes<br>
+            • Open to opportunities
+          </div>
+
+          <!-- torn label -->
+          <div style="position:absolute; top:0; right:0; background:var(--accent); color:#fff; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.15em; padding:5px 10px; transform:rotate(1.5deg);">
+            AVAILABLE FOR WORK
+          </div>
+        </div>
+      </div><!-- /hero -->
+
+      <!-- ── ABOUT ── -->
+      <div style="margin-top:5rem;">
+        <div class="section-header reveal from-left">
+          <div class="masking-tape"></div>
+          <h2>// About Me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal from-left">
+            <p>
+              I'm a competitive programmer turned ML engineer who actually ships things.
+              Started with algorithms, now I build full systems — from model training
+              to REST APIs to cloud deployment.
+            </p>
+            <p style="margin-top:1.2rem;">
+              My philosophy:
+              <span class="handwriting" style="font-size:19px; color:var(--accent);">"Build complete things, not just demos."</span>
+              Real tools that solve actual problems.
+            </p>
+          </div>
+          <div class="about-quick reveal from-right">
+            <div class="about-quick-title">📝 Quick facts</div>
+            <div class="about-quick-item"><span class="icon">📍</span><span>Pakistan</span></div>
+            <div class="about-quick-item"><span class="icon">🎓</span><span>BSCS @ FAST NUCES (2023–2026)</span></div>
+            <div class="about-quick-item"><span class="icon">🏆</span><span>1st Place — FPSC 2025</span></div>
+            <div class="about-quick-item"><span class="icon">🥈</span><span>2nd Place — FPSC 2024</span></div>
+            <div class="about-quick-item"><span class="icon">🌍</span><span>ICPC Asia Regional Contestant</span></div>
+            <div class="about-quick-item"><span class="icon">⚡</span><span>IEEE Xtreme Participant</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SKILLS ── -->
+      <div style="margin-top:4rem;">
+        <div class="section-header reveal from-left">
+          <div class="masking-tape"></div>
+          <h2>// Skills &amp; Tools</h2>
+        </div>
+        <div class="skills-canvas reveal-children">
+          <div class="skill-group">
+            <h3>Languages I speak</h3>
+            <div class="skill-list">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">C/C++</span>
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">Bash</span>
+              <span class="skill-badge">HTML/CSS</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Frameworks</h3>
+            <div class="skill-list">
+              <span class="skill-badge">Flask</span>
+              <span class="skill-badge">React.js</span>
+              <span class="skill-badge">Node.js</span>
+              <span class="skill-badge">TensorFlow</span>
+              <span class="skill-badge">Scikit-learn</span>
+              <span class="skill-badge">OpenCV</span>
+              <span class="skill-badge">Socket.IO</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Cloud &amp; Infra</h3>
+            <div class="skill-list">
+              <span class="skill-badge">AWS</span>
+              <span class="skill-badge">Docker</span>
+              <span class="skill-badge">Linux</span>
+              <span class="skill-badge">MongoDB</span>
+              <span class="skill-badge">Firebase</span>
+              <span class="skill-badge">Git</span>
+              <span class="skill-badge">CI/CD</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>ML &amp; Data</h3>
+            <div class="skill-list">
+              <span class="skill-badge">Deep Learning</span>
+              <span class="skill-badge">CNNs</span>
+              <span class="skill-badge">Pandas</span>
+              <span class="skill-badge">NumPy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECTS ── -->
+      <div style="margin-top:4rem;">
+        <div class="section-header reveal from-left">
+          <div class="masking-tape"></div>
+          <h2>// Build Log</h2>
+        </div>
+        <div class="projects-grid reveal-children">
+
+          <!-- Featured project — spans 2 rows -->
+          <div class="project-card">
+            <div class="project-meta">📅 2026 · ML · Production</div>
+            <div class="project-title">Fake Payment Screenshot Detector</div>
+            <p class="project-desc">
+              CNN-based forensics tool that detects tampered payment screenshots through
+              pixel inconsistency analysis and metadata forensics. Deployed as a Flask
+              REST API for real-time merchant verification — solves actual financial fraud.
+            </p>
+            <div class="project-stack">
+              <span class="skill-badge">TensorFlow</span>
+              <span class="skill-badge">OpenCV</span>
+              <span class="skill-badge">Flask</span>
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">PIL</span>
+            </div>
+            <div class="project-note">→ Real financial fraud prevention tool</div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-meta">📅 2025 · Systems · C++</div>
+            <div class="project-title">Linux Task Manager</div>
+            <p class="project-desc">
+              Real-time system monitor with Raylib GUI. Client-server model dispatches
+              temperature alerts when nodes exceed thresholds.
+            </p>
+            <div class="project-stack">
+              <span class="skill-badge">C++</span>
+              <span class="skill-badge">Raylib</span>
+              <span class="skill-badge">Linux</span>
+              <span class="skill-badge">Sockets</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-meta">📅 2025 · Web · Real-time</div>
+            <div class="project-title">MeetUp Chat Application</div>
+            <p class="project-desc">
+              Multi-room chat with Flask-SocketIO for bidirectional WebSocket
+              communication, live broadcasting, and session handling.
+            </p>
+            <div class="project-stack">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">Flask</span>
+              <span class="skill-badge">Socket.IO</span>
+              <span class="skill-badge">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-meta">📅 2025 · ML · Healthcare</div>
+            <div class="project-title">3-Way Disease Classifier</div>
+            <p class="project-desc">
+              Ocular diagnostic classifier using 3-way decision theory — positive,
+              boundary, negative regions with threshold optimization.
+            </p>
+            <div class="project-stack">
+              <span class="skill-badge">Scikit-learn</span>
+              <span class="skill-badge">Streamlit</span>
+              <span class="skill-badge">Pandas</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── ACHIEVEMENTS ── -->
+      <div style="margin-top:4rem;">
+        <div class="section-header reveal from-left">
+          <div class="masking-tape"></div>
+          <h2>// Achievements</h2>
+        </div>
+        <div class="reveal-children">
+          <div class="achievement-item">
+            <div class="achievement-icon">🏆</div>
+            <div class="achievement-content">
+              <h3>1st Place — FAST Problem Solving Competition 2025</h3>
+              <p>Top-ranked at FAST NUCES's premier competitive programming competition. Defended the podium two years running.</p>
+            </div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-icon">🥈</div>
+            <div class="achievement-content">
+              <h3>2nd Place — FPSC 2024</h3>
+              <p>Runner-up — the foundation for the 2025 championship win.</p>
+            </div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-icon">🌍</div>
+            <div class="achievement-content">
+              <h3>ICPC Asia Regional Contestant</h3>
+              <p>Represented FAST NUCES at one of the most prestigious competitive programming contests in the world.</p>
+            </div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-icon">⚡</div>
+            <div class="achievement-content">
+              <h3>IEEE Xtreme 24-Hour Competition (2024 &amp; 2025)</h3>
+              <p>Competed in IEEE's global programming marathon — one of the most intense algorithmic contests globally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CERTIFICATIONS ── -->
+      <div style="margin-top:4rem;">
+        <div class="section-header reveal from-left">
+          <div class="masking-tape"></div>
+          <h2>// Certifications</h2>
+        </div>
+        <div class="certs-grid reveal-children">
+          <div class="cert-card">
+            <span class="cert-icon">☁️</span>
+            <div class="cert-title">AWS Cloud Clubs Workshop</div>
+            <div class="cert-issuer">Amazon Web Services</div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🐙</span>
+            <div class="cert-title">Introduction to Git &amp; GitHub</div>
+            <div class="cert-issuer">Google</div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🤖</span>
+            <div class="cert-title">Google AI Essentials</div>
+            <div class="cert-issuer">Google</div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🎨</span>
+            <div class="cert-title">Front-End Development</div>
+            <div class="cert-issuer">Meta</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CONTACT ── -->
+      <div class="contact-section reveal">
+        <div class="section-header">
+          <div class="masking-tape"></div>
+          <h2>// Get in Touch</h2>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <p class="contact-open-title">📮 Open to:</p>
+            <ul class="open-to-list">
+              <li>Internships (Summer 2026)</li>
+              <li>Full-time roles (post-graduation)</li>
+              <li>Research collaborations</li>
+              <li>Interesting project collabs</li>
+              <li>ML / Cloud consulting</li>
+            </ul>
+          </div>
+          <div>
+            <a href="mailto:zasoomro111@gmail.com" class="contact-item">
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-val">zasoomro111@gmail.com</div>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <a href="tel:+923206686886" class="contact-item">
+              <div>
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-val">+92 320 6686886</div>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <a href="https://github.com/YOUR_USERNAME" target="_blank" class="contact-item">
+              <div>
+                <div class="contact-item-label">GitHub</div>
+                <div class="contact-item-val">/zubair-ahmed</div>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank" class="contact-item">
+              <div>
+                <div class="contact-item-label">LinkedIn</div>
+                <div class="contact-item-val">/in/zubair-ahmed</div>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FOOTER ── -->
+      <div class="notebook-footer">
+        <p>✏️ Built by hand — no templates — 2026</p>
+        <p style="font-size:13px; margin-top:4px;">FAST NUCES · Karachi, Pakistan</p>
+      </div>
+
+    </div><!-- /notebook-content -->
+  </div><!-- /notebook-page -->
+
+  <script src="main.js"></script>
+</body>
+</html>
