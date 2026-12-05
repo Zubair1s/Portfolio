@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-newsreader), Georgia, serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme {
+  --color-paper: #fbf6e8;
+  --color-paper-2: #f3ecd9;
+  --color-ink: #24201b;
+  --color-ink-2: #4a4237;
+  --color-muted: #776c5c;
+  --color-rust: #ad4218;
+  --color-pen: #1f3b82;
+  --color-sticky: #fde58a;
+}
+
+/* ── Desk (what shows around the paper) ─────────────────────── */
+:root {
+  --desk-night: #120d09;
+  --desk-day: #c9b89c;
+  --rule: rgba(74, 112, 176, 0.22);
+  --margin-red: rgba(212, 78, 66, 0.55);
+  --hl: rgba(255, 214, 64, 0.7);
+  color-scheme: light;
+}
+
+html {
+  background: var(--desk-night);
+  scroll-behavior: smooth;
+  /* Same layout with or without the scrollbar, so the 3D page and HTML sheet line up. */
+  scrollbar-gutter: stable;
+  /* Nothing may widen the layout viewport on phones; the 3D hand-off depends on it. */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-lamp="day"] {
+  background: var(--desk-day);
+}
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* No WebGL → a painted desk instead of the 3D one. */
+html.no-3d body {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 196, 120, 0.18), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 180px),
+    linear-gradient(180deg, #5d3b22, #3e2615);
+}
+html.no-3d .needs-3d {
+  display: none !important;
+}
+
+/* ── 3D layer ────────────────────────────────────────────────── */
+.desk-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.desk-layer.ready {
+  opacity: 1;
+}
+
+/* ── Intro state ─────────────────────────────────────────────── */
+html.intro,
+html.intro body {
+  overflow: hidden;
+}
+html.intro .sheet {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+.intro-ui {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+html.intro .intro-ui {
+  opacity: 1;
+  pointer-events: auto;
+}
+html.intro .desk-controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── The sheet of paper ──────────────────────────────────────── */
+.sheet {
+  --line: 32px;
+  --margin-x: 40px;
+  --hole-x: 13px;
+  --pad-l: 54px;
+  --pad-r: 18px;
+
+  position: relative;
+  z-index: 1;
+  width: min(880px, calc(100vw - 32px));
+  margin: 72px auto 160px;
+  padding: calc(var(--line) * 2) var(--pad-r) calc(var(--line) * 3) var(--pad-l);
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--margin-x) - 1px),
+      var(--margin-red) calc(var(--margin-x) - 1px),
+      var(--margin-red) calc(var(--margin-x) + 1px),
+      transparent calc(var(--margin-x) + 1px)
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 calc(var(--line) - 1px),
+      var(--rule) calc(var(--line) - 1px) var(--line)
+    );
+  box-shadow:
+    0 1px 0 var(--color-paper-2),
+    0 30px 70px -20px rgba(0, 0, 0, 0.6),
+    0 10px 24px rgba(0, 0, 0, 0.22);
+  font-size: 17px;
+  line-height: var(--line);
+  transition: opacity 0.8s ease;
+}
+@media (min-width: 720px) {
+  .sheet {
+    --margin-x: 88px;
+    --hole-x: 22px;
+    --pad-l: 120px;
+    --pad-r: 64px;
+    font-size: 18px;
+  }
+}
+/* Punched holes down the left edge, every two lines. */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--hole-x) - 8px);
+  width: 16px;
+  background: radial-gradient(circle at 8px 32px, #1a130d 0 6px, rgba(0, 0, 0, 0.18) 6.5px, transparent 8px)
+    0 0 / 16px 64px repeat-y;
+}
+
+/* Everything inside sits on the 32px grid. */
+.sheet h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: calc(var(--line) * 2);
+  letter-spacing: -0.01em;
+}
+.sheet h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: var(--line);
+}
+.sheet p + p {
+  margin-top: var(--line);
+}
+.sheet a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.4em;
+  line-height: var(--line);
+  color: var(--color-pen);
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+mark,
+.hl {
+  color: inherit;
+  background: linear-gradient(transparent 52%, var(--hl) 52% 88%, transparent 88%);
+  padding: 0 2px;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+  padding: 1px 8px;
+  margin: 0 6px 6px 0;
+  border: 1.5px solid var(--color-ink-2);
+  border-radius: 4px 7px 5px 8px;
+  color: var(--color-ink-2);
+}
+
+.sticky-note {
+  background: var(--color-sticky);
+  box-shadow: 0 12px 18px -10px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 28px;
+  color: #3b2f10;
+}
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 92px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(235, 222, 190, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.ink-link {
+  color: var(--color-rust);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: color-mix(in srgb, var(--color-rust) 45%, transparent);
+}
+.ink-link:hover {
+  text-decoration-color: var(--color-rust);
+}
+
+/* Hand-drawn strokes that draw themselves when revealed. */
+.scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s 0.4s ease-out forwards;
+}
+html.intro .scribble path {
+  animation: none;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rust);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scribble path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .desk-layer {
+    transition: none;
+  }
+}
