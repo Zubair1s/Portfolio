@@ -54,7 +54,7 @@ function Hero() {
         I build <mark>complete things, not demos</mark>: an ML tool that catches fake payment screenshots, a laptop that
         senses motion through WiFi, systems code that runs on real machines, and algorithms fast enough to win contests.
       </p>
-      <p className="label mt-4">CS @ FAST NUCES · class of &apos;26 · {profile.location}</p>
+      <p className="label mt-4">CS @ FAST NUCES · class of &apos;27 · {profile.location}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <a
@@ -104,14 +104,15 @@ function About() {
             where someone actually uses it.
           </p>
           <p>
-            My rule for projects: <span className="hand">if it can&apos;t be used, it isn&apos;t finished.</span>
+            Every entry in this notebook is something I built, broke and rebuilt{" "}
+            <span className="hand">until someone could actually use it.</span>
           </p>
         </div>
         <dl className="tape relative mt-10 -rotate-1 bg-white px-5 pt-5 pb-3 shadow-[0_14px_24px_-14px_rgba(0,0,0,.45)] min-[960px]:mt-0">
           {[
             ["based in", profile.location],
             ["studying", "BS CS · FAST NUCES"],
-            ["graduating", "2026"],
+            ["graduating", "2027"],
             ["ranked", "1st · FPSC 2025"],
             ["competed", "ICPC Asia Regional"],
           ].map(([k, v]) => (
@@ -163,8 +164,8 @@ function Experiments() {
               Exp. {x.no} · {x.year} · {x.field}
             </p>
             <h3 className="mt-1">
-              {x.repo ? (
-                <a href={x.repo} target="_blank" rel="noopener" className="no-underline hover:underline">
+              {x.live || x.repo ? (
+                <a href={x.live ?? x.repo} target="_blank" rel="noopener" className="no-underline hover:underline">
                   {x.title}
                 </a>
               ) : (
@@ -186,6 +187,11 @@ function Experiments() {
                   {s}
                 </span>
               ))}
+              {x.live && (
+                <a href={x.live} target="_blank" rel="noopener" className="ink-link mb-1.5 ml-1 font-mono text-[13px]">
+                  try it live ↗
+                </a>
+              )}
               {x.repo && (
                 <a href={x.repo} target="_blank" rel="noopener" className="ink-link mb-1.5 ml-1 font-mono text-[13px]">
                   read the code ↗
@@ -331,9 +337,6 @@ export function Notebook() {
       <Contact />
       <footer className="mt-24 text-center">
         <p className="hand text-muted">— end of entry —</p>
-        <p className="label !text-[11px]">
-          Built from scratch by {profile.name} · Next.js · React Three Fiber · 2026
-        </p>
       </footer>
     </main>
   );

@@ -19,7 +19,7 @@ const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 const description =
-  "Zubair Ahmed: CS at FAST NUCES ('26). ML engineer, systems builder and competitive programmer. 1st place at FPSC 2025, ICPC Asia Regional contestant.";
+  "Zubair Ahmed: CS at FAST NUCES ('27). ML engineer, systems builder and competitive programmer. 1st place at FPSC 2025, ICPC Asia Regional contestant.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),

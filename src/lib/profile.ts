@@ -27,11 +27,26 @@ export type Experiment = {
   result: string;
   stack: string[];
   repo?: string;
+  live?: string;
 };
 
 export const experiments: Experiment[] = [
   {
     no: "01",
+    year: "2026",
+    field: "Web app",
+    title: "SnowPaws",
+    tagline: "Paste a link, the bear fetches it",
+    question:
+      "Saving a clip from YouTube, TikTok or Instagram usually means ad-stuffed sites and sign-up walls. Can it be one paste and done?",
+    method:
+      "Paste a link from YouTube, TikTok, Instagram, Snapchat, X and more, pick a quality from 360p to 4K or audio only (MP3, M4A, Opus, WAV), and it streams straight to your device.",
+    result: "Free, no sign-up, no ads, and nothing is kept on the server.",
+    stack: ["Next.js", "Media streaming", "Web app"],
+    live: "https://snowpaws.vercel.app",
+  },
+  {
+    no: "02",
     year: "2026",
     field: "Signal processing",
     title: "Fathom",
@@ -46,7 +61,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/Zubair1s/fathom-wifi-motion",
   },
   {
-    no: "02",
+    no: "03",
     year: "2026",
     field: "Computer vision",
     title: "Fake Payment Screenshot Detector",
@@ -61,7 +76,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/Zubair1s/Fake-Screenshot-Detector-Python-Simple",
   },
   {
-    no: "03",
+    no: "04",
     year: "2025",
     field: "Systems",
     title: "Linux Task Manager",
@@ -74,7 +89,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/Zubair1s/Task-Manager-For-Linux-using-C-RAYLIB-and-Server-Model-",
   },
   {
-    no: "04",
+    no: "05",
     year: "2025",
     field: "Open source",
     title: "PyMapsHelper",
@@ -91,7 +106,6 @@ export const experiments: Experiment[] = [
 export const sideProjects = [
   { title: "MeetUp Chat", note: "multi-room chat over WebSockets", stack: "Flask · Socket.IO", repo: "https://github.com/Zubair1s/flaskchatapp" },
   { title: "TankGame", note: "2D tank battles, built around OOP", stack: "C++ · Raylib", repo: "https://github.com/Zubair1s/TankGame" },
-  { title: "Cats vs Dogs CNN", note: "my first image classifier", stack: "Python · CNN", repo: "https://github.com/Zubair1s/CNN-classification-Model-" },
   { title: "Lexical Analyzer", note: "tokenizer for a compiler front end", stack: "C++", repo: "https://github.com/Zubair1s/Lexical-Analyzer-in-C-" },
   { title: "Wallet Woes", note: "desktop expense tracker", stack: "customtkinter · SQLite", repo: "https://github.com/Zubair1s/Wallet-Woes" },
   { title: "3-Way Disease Classifier", note: "ocular diagnosis with 3-way decision theory", stack: "scikit-learn · Streamlit" },
@@ -119,6 +133,6 @@ export const certs = [
 ];
 
 export const education = [
-  { years: "2023 – 2026", what: "BS Computer Science", where: "FAST NUCES" },
+  { years: "2023 – 2027", what: "BS Computer Science", where: "FAST NUCES" },
   { years: "2021 – 2023", what: "FSc Pre-Engineering", where: "SONA School, Mirpur Mathelo" },
 ];

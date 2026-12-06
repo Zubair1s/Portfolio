@@ -197,7 +197,7 @@ export function stickyTexture() {
     g.font = `700 64px ${hand()}`;
     g.fillText("TODO", 40, 92);
     g.font = `600 50px ${hand()}`;
-    ["✓ win FPSC '25", "✓ ICPC regionals", "☐ graduate '26", "☐ your team?"].forEach((line, i) =>
+    ["✓ win FPSC '25", "✓ ICPC regionals", "☐ graduate '27", "☐ your team?"].forEach((line, i) =>
       g.fillText(line, 40, 172 + i * 76),
     );
   });
